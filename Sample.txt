@@ -1,0 +1,54 @@
+flowchart TD
+    A([Start]) --> B[Manager / Engineer initiates Requirement Task]
+    B --> C{Assign to}
+    C -->|Direct assignment| D[Offshore Lead Engineer]
+    C -->|Through onsite| E[Onsite Coordinator]
+    E --> D
+
+    D --> F[Review and classify task]
+    F --> G[Determine task type: S / D / S-D / D-S]
+    G --> H{Is OPP required?}
+
+    H -->|Yes| I[Convert / Create OPP]
+    I --> J[Submit OPP for Manager / Engineer approval]
+    J --> K{Approved?}
+    K -->|No| I
+    K -->|Yes| L[Task returns to Offshore Lead Engineer]
+
+    H -->|No| M[Proceed with task assignment]
+    L --> M
+
+    M --> N{Task type}
+    N -->|S| S[S Team execution]
+    N -->|D| D1[D Team execution]
+    N -->|S-D| SD[S Team execution first]
+    N -->|D-S| DS[D Team execution first?]
+
+    S --> R[Review and checking process]
+    D1 --> R
+    SD --> R
+    DS --> R
+
+    R --> T[Onsite Coordinator]
+    T --> U[Manager / Engineer final review]
+    U --> V([Task Completed])
+---------------------------------------------------------
+
+
+
+flowchart TD
+    A[Offshore Lead Engineer assigns task to Worker] --> B[Worker receives task]
+    B --> C{OPP required?}
+    C -->|Yes| D[Submit OPP first]
+    D --> E[Complete OPP process]
+    E --> F[Execute assigned task]
+    C -->|No| F
+
+    F --> G[Submit completed task for Offshore Lead review]
+    G --> H[Offshore Lead Engineer reviews task]
+    H --> I[Send task to Checker]
+    I --> J{Checker result}
+    J -->|Fail| K[Return task to respective Worker]
+    K --> F
+    J -->|Pass| L[Task successfully checked]
+    L --> M[Proceed to next stage or Onsite Coordinator]
